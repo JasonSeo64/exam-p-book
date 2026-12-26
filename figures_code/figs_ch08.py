@@ -4,13 +4,13 @@ x=np.linspace(0,4000,801)
 # fig8_1_1: payment functions
 d,u,a=500,2500,0.8
 fig,axs=plt.subplots(1,3,figsize=(7.2,2.6),sharey=True)
-cases=[("정액공제 $d=500$",np.maximum(x-d,0)),
+cases=[("일반공제 $d=500$",np.maximum(x-d,0)),
        ("보상한도 $m=u=2500$ ($d=0$)",np.minimum(x,u)),
        ("공제+한도+공동보험 80%",a*(np.minimum(x,u)-np.minimum(x,d)))]
 for ax,(t,y) in zip(axs,cases):
     ax.plot(x,x,color=GRAY,lw=0.8,ls="--",label="$y=x$")
     ax.plot(x,y,color=BLUE,lw=2)
-    ax.set_title(t,fontsize=9.5); ax.set_xlabel("손실 $x$")
+    ax.set_title(t,fontsize=9.5); ax.set_xlabel("손해 $x$")
     ax.set_xlim(0,4000); ax.set_ylim(0,4000)
 axs[0].set_ylabel("지급액 $y$"); axs[0].legend(loc="upper left",fontsize=8)
 axs[0].annotate("$d$",(d,0),(d+250,600),arrowprops=dict(arrowstyle="->",color=ORANGE),color=ORANGE)
@@ -53,9 +53,9 @@ fig,ax=plt.subplots(figsize=W1)
 ax.plot(dd,ratio,color=ORANGE,lw=2,label="공제 $d$ 적용: $E[(X^*-d)_+]/E[(X-d)_+]$")
 ax.plot(dd[1:],lim[1:],color=BLUE,lw=2,label="한도 $u$ 적용: $E[X^*\\wedge u]/E[X\\wedge u]$")
 ax.axhline(1+r,color=GRAY,ls="--",lw=1); ax.text(2300,1.112,"$1+r=1.10$",color=GRAY)
-ax.set_xlabel("공제금액 $d$ 또는 한도 $u$"); ax.set_ylabel("인플레이션 후/전 기대지급액")
+ax.set_xlabel("공제금액 $d$ 또는 한도 $u$"); ax.set_ylabel("물가상승 후/전 기대지급액")
 ax.set_ylim(0.98,1.45); ax.legend(loc="upper left",fontsize=9)
-ax.set_title("손실 $X\\sim\\mathrm{Exp}(1000)$, 인플레이션 10% ($X^*=1.1X$)",fontsize=10)
+ax.set_title("손해 $X\\sim\\mathrm{Exp}(1000)$, 물가상승 10% ($X^*=1.1X$)",fontsize=10)
 save(fig,"fig8_5_1")
 
 # fig8_6_1: distribution of Y^L (mixed) and Y^P
@@ -65,7 +65,7 @@ p0=1-np.exp(-0.5)
 ax=axs[0]; ax.plot(y[1:],np.exp(-0.5)*np.exp(-y[1:]/1000)/1000*1000,color=BLUE,lw=2)
 ax.vlines(0,0,p0,color=ORANGE,lw=3); ax.plot(0,p0,"o",color=ORANGE)
 ax.text(400,0.85,f"$P(Y^L=0)={p0:.4f}$",color=ORANGE,fontsize=9)
-ax.set_title("손실당 지급액 $Y^L$ (혼합형)",fontsize=10); ax.set_xlabel("$y$"); ax.set_ylabel("밀도×1000 / 점확률")
+ax.set_title("손해당 지급액 $Y^L$ (혼합형)",fontsize=10); ax.set_xlabel("$y$"); ax.set_ylabel("밀도×1000 / 점확률")
 ax=axs[1]; ax.plot(y,np.exp(-y/1000),color=BLUE,lw=2)
 ax.set_title("지급당 지급액 $Y^P$ (지수, 평균 1000)",fontsize=10); ax.set_xlabel("$y$"); ax.set_ylabel("밀도×1000")
 for a in axs: a.set_xlim(-100,4000); a.set_ylim(0,1.05)
@@ -76,7 +76,7 @@ d,a,m=500,0.8,2000
 yy=np.linspace(0,m,400,endpoint=False)
 FL=(d+yy/a)/5000; FP=(FL-0.1)/0.9
 fig,axs=plt.subplots(1,2,figsize=W2,sharey=True)
-for ax,F,t,p0,pm in ((axs[0],FL,"손실당 지급액 $Y^L$",0.1,"0.4"),(axs[1],FP,"지급당 지급액 $Y^P$",0.0,"4/9")):
+for ax,F,t,p0,pm in ((axs[0],FL,"손해당 지급액 $Y^L$",0.1,"0.4"),(axs[1],FP,"지급당 지급액 $Y^P$",0.0,"4/9")):
     ax.plot([-200,0],[0,0],color=BLUE,lw=2); ax.plot(yy,F,color=BLUE,lw=2); ax.plot([m,2400],[1,1],color=BLUE,lw=2)
     ax.plot(m,F[-1],"o",mfc="white",color=BLUE); ax.plot(m,1,"o",color=BLUE)
     if p0>0: ax.plot(0,0,"o",mfc="white",color=BLUE); ax.plot(0,p0,"o",color=BLUE); ax.annotate(f"$P(Y^L=0)={p0}$",(0,p0),(250,0.02),fontsize=8.5,color=ORANGE,arrowprops=dict(arrowstyle="->",color=ORANGE))
