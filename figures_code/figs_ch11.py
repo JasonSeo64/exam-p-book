@@ -43,7 +43,7 @@ sd = np.sqrt(32500); xr = x[x >= 1500]
 ax.fill_between(xr, norm.pdf(xr, 1300, sd), color=ORANGE, alpha=0.3)
 ax.annotate("$P(X_1+X_2>1500)\\approx0.1335$", xy=(1600, norm.pdf(1600, 1300, sd) * 0.6), xytext=(1700, 0.0026),
             arrowprops=dict(arrowstyle="->", color=ORANGE), fontsize=9, color=ORANGE)
-ax.set_xlabel("손실액"); ax.set_ylabel("밀도"); ax.legend(loc="upper right", fontsize=8.5)
+ax.set_xlabel("손해액"); ax.set_ylabel("밀도"); ax.legend(loc="upper right", fontsize=8.5)
 save(fig, "fig11_3_1")
 
 # 그림 (11.3.2) P(X>Y) = P(X-Y>0)

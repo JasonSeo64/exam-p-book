@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "이 자료를 인용할 때는 아래 정보를 사용해 주세요."
-title: "SOA Exam P 확률론 — 보충자료"
+title: "EXAM P 확률론 — 보충자료"
 type: software
 authors:
   - family-names: "Seo"
@@ -11,8 +11,11 @@ license: MIT
 version: "1.0"
 preferred-citation:
   type: book
-  title: "SOA Exam P 확률론: 보험계리사를 위한 확률의 기초와 응용"
+  title: "EXAM P 확률론"
   authors:
     - family-names: "Seo"
       given-names: "Jyeyoung"
-  year: 2026
+  publisher:
+    name: "한국보험계리연구원 출판"
+  year: 2027
+  isbn: "979-11-223513-0-9"

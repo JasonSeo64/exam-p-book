@@ -43,7 +43,7 @@ ax.set_xlabel("$x$"); ax.set_ylabel("$P(S\\leq x)$"); ax.set_title("$S\\sim \\ma
 ax.legend(loc="upper left", fontsize=8.5)
 save(fig, "fig13_2_2")
 
-# 그림 13.3.1 가입자 수 n과 손실이 보험료를 초과할 확률
+# 그림 13.3.1 가입자 수 n과 손해가 보험료를 초과할 확률
 n = np.arange(100, 4001)
 prob = 1 - norm.cdf(20*np.sqrt(n)/400)
 fig, ax = plt.subplots(figsize=W1)
@@ -52,5 +52,5 @@ ax.axhline(0.025, color=ORANGE, ls="--", lw=1); ax.axvline(1537, color=ORANGE, l
 ax.text(1600, 0.2, "$n=1537$", color=ORANGE)
 ax.text(2800, 0.035, "목표 0.025", color=ORANGE, fontsize=9)
 ax.set_xlabel("가입자 수 $n$"); ax.set_ylabel("$P(S_n>120n)$")
-ax.set_title("보험료 120(손실 평균 100, 표준편차 400)일 때 초과손실 확률")
+ax.set_title("보험료 120(손해 평균 100, 표준편차 400)일 때 초과손해 확률")
 save(fig, "fig13_3_1")
